@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Import Inter font from Google Fonts */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-text-primary font-sans;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-tertiary;
+  }
+}
+
+@layer components {
+  /* Button styles */
+  .btn-primary {
+    @apply bg-primary text-background px-8 py-4 rounded-full font-medium;
+    @apply transition-all duration-200 ease-in-out;
+    @apply hover:shadow-lg hover:shadow-primary/50;
+    transform: translateY(0);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    @apply text-text-primary border border-border px-8 py-4 rounded-full font-medium;
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  .btn-secondary:hover {
+    @apply border-primary;
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    @apply text-primary border border-primary px-6 py-3 rounded-lg font-medium;
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  .btn-ghost:hover {
+    @apply bg-primary/10;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-surface border border-border rounded-2xl p-12;
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  .card:hover {
+    @apply border-primary;
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 217, 255, 0.1);
+  }
+
+  /* Input styles */
+  .input {
+    @apply bg-accent-surface border border-border px-6 py-4 rounded-xl;
+    @apply text-text-primary placeholder-text-tertiary;
+    @apply transition-all duration-200 ease-in-out;
+    @apply focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary;
+  }
+
+  /* Eyebrow text */
+  .eyebrow {
+    @apply text-tiny uppercase tracking-widest text-primary font-medium;
+  }
+
+  /* Section padding */
+  .section {
+    @apply py-32 px-6 md:px-12 lg:px-24;
+  }
+
+  /* Container */
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-b from-text-primary to-text-secondary bg-clip-text text-transparent;
+  }
+
+  /* Shimmer effect for loading */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      #1A1A1A 0%,
+      #2A2A2A 50%,
+      #1A1A1A 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  /* Link hover effect */
+  .link-underline {
+    @apply relative inline-block;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute left-0 bottom-0 w-0 h-[1px] bg-primary;
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  /* GPU-accelerated animations */
+  .gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform, opacity;
+  }
+
+  /* Blur background */
+  .blur-background {
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  /* No scrollbar */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-gradient-end bg-clip-text text-transparent;
+  }
+
+  /* Glow effect */
+  .glow-primary {
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+  }
+
+  /* Responsive text sizes */
+  @media (max-width: 768px) {
+    .text-h1 {
+      @apply text-[48px];
+    }
+
+    .text-h2 {
+      @apply text-[36px];
+    }
+
+    .text-h3 {
+      @apply text-[32px];
+    }
+
+    .section {
+      @apply py-20;
+    }
+  }
+}
